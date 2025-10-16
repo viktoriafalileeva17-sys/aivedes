@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-решения для ВЭД | Переход с Карго на Белую доставку</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-image: linear-gradient(to top, rgba(255, 255, 255, 0.97), rgba(255, 255, 255, 1)), url('https://images.unsplash.com/photo-1577563908411-5792644c3e4c?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #374151; /* text-gray-700 */
+        }
+        h1, h2, h3 {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative; 
+            width: 100%; 
+            max-width: 400px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            height: 280px;
+        }
+        .card-style {
+            border: 1px solid #ddd6fe;
+            box-shadow: 0 0 15px rgba(129, 140, 248, 0.4), 0 0 30px rgba(129, 140, 248, 0.2);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 1.5rem;
+        }
+        
+        .ipad-frame {
+            background: #1f2937;
+            border-radius: 2.5rem;
+            padding: 1rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1), inset 0 1px 2px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+        .ipad-screen {
+             position: relative;
+             overflow: hidden;
+             border-radius: 1.5rem;
+             background-color: white;
+        }
+        .ipad-camera {
+            position: absolute;
+            top: 1.75rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            background-color: #4b5563;
+            border-radius: 50%;
+            z-index: 3;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="text-slate-700">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+
+        <header class="text-center my-8 md:my-16 fade-in-up">
+            <h1 class="text-4xl md:text-6xl font-black mb-2 text-slate-800">AI-революция в ВЭД для селлеров</h1>
+            <h2 class="text-2xl md:text-3xl font-bold text-indigo-600 mb-4">Переход с "карго" на "белую" доставку — легко</h2>
+        </header>
+
+        <div class="ipad-frame mb-12 fade-in-up">
+             <div class="ipad-camera"></div>
+             <section id="slide1" class="ipad-screen text-center p-8 md:p-12">
+                <div class="hero-content">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4 text-slate-800">Рассчитайте "белую" доставку вашего товара за</h2>
+                    <div class="text-7xl md:text-9xl font-black my-6 text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500 animate-pulse">
+                        60 секунд
+                    </div>
+                    <p class="text-slate-500 max-w-2xl mx-auto">Наш <span class="font-bold text-indigo-600">AI-Декларант</span> мгновенно рассчитывает все расходы, а <span class="font-bold text-indigo-600">AI-Продавец</span> ведет вас к безопасному импорту.</p>
+                </div>
+            </section>
+        </div>
+        
+        <section id="wow-effect" class="mb-12 fade-in-up">
+            <div class="card-style p-6 md:p-8 rounded-xl">
+                 <h3 class="text-2xl md:text-3xl font-bold mb-2 text-indigo-600">Психология "Вау-Эффекта" для селлеров ⚡️</h3>
+                <p class="text-lg font-semibold text-slate-800 mb-4">Привлекайте на 50% больше клиентов, решая их главную боль — расчет стоимости.</p>
+                <p class="text-slate-500">Продавцы на маркетплейсах тратят дни на получение коммерческих предложений от фулфилментов. Наш AI-Логист решает эту проблему: он мгновенно дает точный расчет по всем услугам. Это создает мощный "вау-эффект", который отстраивает вас от конкурентов и доказывает вашу технологичность и прозрачность с первого касания.</p>
+            </div>
+        </section>
+
+        <main class="space-y-12">
+
+            <div class="card-style p-6 md:p-8 rounded-xl fade-in-up">
+                <h3 class="text-2xl md:text-3xl font-bold mb-2 text-indigo-600">1. AI-Декларант: Увеличиваем заявки в 3 раза 🎯</h3>
+                <p class="text-slate-500 mb-6">Клиент на сайте вставляет ссылку на свой товар на Ozon/WB или просто описывает его. AI-Декларант за 60 секунд определяет код ТН ВЭД, проверяет необходимость сертификации и рассчитывает все таможенные платежи. Чтобы получить детальный расчет, селлер с радостью оставляет контакты.</p>
+                <div class="chart-container">
+                    <canvas id="conversionChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card-style p-6 md:p-8 rounded-xl fade-in-up">
+                <h3 class="text-2xl md:text-3xl font-bold mb-2 text-indigo-600">2. AI-Продавец ВЭД: Закрываем сделки 24/7 🤖</h3>
+                 <p class="text-slate-500 mb-6">Сразу после заявки AI-Продавец отправляет клиенту расчет и начинает диалог. Он отвечает на каверзные вопросы: "Чем вы лучше карго?", "А что с 'Честным знаком'?", "Какие гарантии по срокам?", и предлагает созвониться с вашим специалистом для заключения договора.</p>
+                 <div class="text-center text-slate-500 mt-2 p-4 border-t border-slate-200">
+                    <h4 class="font-bold text-slate-700 mb-4">Результат:</h4>
+                    <p class="text-lg font-semibold text-slate-800">Сокращение времени на консультацию с 2-3 дней до 5 минут и рост конверсии в договор на 40%.</p>
+                </div>
+            </div>
+
+            <div class="card-style p-6 md:p-8 rounded-xl fade-in-up">
+                <h3 class="text-2xl md:text-3xl font-bold mb-2 text-indigo-600">3. AI-Логист: растим LTV и средний чек ❤️</h3>
+                <p class="text-slate-500 mb-6">Для действующих клиентов AI постоянно ищет способы оптимизации. Он может предложить сменить вид транспорта (море/авиа/жд), объединить грузы с другими клиентами (сборные грузы) или посоветовать оптимальный размер партии для закупки, снижая затраты клиента и повышая его лояльность.</p>
+                <div class="chart-container">
+                    <canvas id="ltvGrowthChart"></canvas>
+                </div>
+            </div>
+        </main>
+        
+        <section id="results" class="mt-16 fade-in-up">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-8 text-slate-800">Что получит ваша компания?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-slate-600">
+                <div class="card-style p-6 rounded-2xl">
+                    <h3 class="text-2xl font-bold mb-2 text-indigo-600">📈 Рост продаж и прибыли</h3>
+                    <ul class="space-y-2 list-disc list-inside">
+                        <li>**В 3 раза больше целевых заявок** от селлеров, готовых к "белой" работе.</li>
+                        <li>**Рост конверсии в договор на 40%** за счет экспертности и скорости.</li>
+                        <li>**Увеличение среднего чека** за счет умных логистических решений.</li>
+                    </ul>
+                </div>
+                <div class="card-style p-6 rounded-2xl">
+                    <h3 class="text-2xl font-bold mb-2 text-indigo-600">⚙️ Оптимизация процессов</h3>
+                     <ul class="space-y-2 list-disc list-inside">
+                        <li>**Снижение нагрузки на отдел продаж:** AI берет на себя 80% рутинных расчетов.</li>
+                        <li>**Отстройка от "карго"-конкурентов:** Вы станете самым технологичным и прозрачным оператором на рынке.</li>
+                        <li>**Обработка заявок 24/7:** Ни один селлер, ищущий решение ночью, не будет упущен.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="cta" class="mt-16 text-center fade-in-up">
+            <div class="card-style p-8 md:p-12 rounded-2xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Готовы стать лидером на рынке "белой" логистики?</h2>
+                <p class="text-slate-500 mb-8 max-w-xl mx-auto">Давайте обсудим, как внедрение AI-продавца выведет ваш бизнес на новый уровень. Свяжитесь со мной напрямую в Telegram для персональной демонстрации.</p>
+                <a href="https://t.me/nikolfl" target="_blank" rel="noopener noreferrer" class="inline-block bg-indigo-600 text-white font-bold text-lg px-8 py-4 rounded-xl shadow-lg hover:bg-indigo-700 transform hover:-translate-y-1 transition-all duration-300">
+                    Обсудить проект в Telegram 🚀
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const animatedElements = document.querySelectorAll('.fade-in-up');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+            }
+        });
+    }, {
+        threshold: 0.1
+    });
+
+    animatedElements.forEach(el => {
+        observer.observe(el);
+    });
+
+    const wrapLabel = (label) => {
+        const maxLength = 16;
+        if (label.length <= maxLength) { return label; }
+        const words = label.split(' ');
+        const lines = [];
+        let currentLine = '';
+        for (const word of words) {
+            if ((currentLine + ' ' + word).trim().length > maxLength) {
+                lines.push(currentLine.trim());
+                currentLine = word;
+            } else {
+                currentLine = (currentLine + ' ' + word).trim();
+            }
+        }
+        if (currentLine) { lines.push(currentLine.trim()); }
+        return lines;
+    };
+
+    const tooltipTitleCallback = (tooltipItems) => {
+        const item = tooltipItems[0];
+        let label = item.chart.data.labels[item.dataIndex];
+        return Array.isArray(label) ? label.join(' ') : label;
+    };
+
+    const commonChartOptions = {
+        maintainAspectRatio: false,
+        responsive: true,
+        plugins: {
+            legend: { labels: { color: '#374151' } },
+            tooltip: { callbacks: { title: tooltipTitleCallback } }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                grid: { color: 'rgba(0, 0, 0, 0.05)' },
+                ticks: { color: '#4B5563' }
+            },
+            x: {
+                grid: { display: false },
+                ticks: { color: '#4B5563' }
+            }
+        }
+    };
+    
+    new Chart(document.getElementById('conversionChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Посетители сайта', 'Заявки на расчет', 'Созвон', 'Договор'].map(wrapLabel),
+            datasets: [{
+                label: 'Стандартная воронка',
+                data: [1000, 50, 20, 4],
+                backgroundColor: 'rgba(165, 180, 252, 0.6)',
+                borderColor: '#818cf8',
+                borderWidth: 1,
+                borderRadius: 5
+            }, {
+                label: 'Воронка с AI-Декларантом',
+                data: [1000, 150, 80, 14],
+                backgroundColor: 'rgba(99, 1
